@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="c6a8f4ed343c4bfa839b9a30865b8481" Name="Diagram1">
+        <EntityTypeShape EntityType="ObuvMagazModel.АдресПВЗ" Width="1.5" PointX="0.75" PointY="13" IsExpanded="true" />
+        <EntityTypeShape EntityType="ObuvMagazModel.ЕдИзм" Width="1.5" PointX="0.75" PointY="2.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ObuvMagazModel.Заказ" Width="1.5" PointX="3" PointY="14.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="ObuvMagazModel.Категория" Width="1.5" PointX="0.75" PointY="5.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ObuvMagazModel.Пользователь" Width="1.5" PointX="0.75" PointY="15.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ObuvMagazModel.Поставщик" Width="1.5" PointX="0.75" PointY="7.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ObuvMagazModel.Производитель" Width="1.5" PointX="0.75" PointY="10.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="ObuvMagazModel.Роль" Width="1.5" PointX="1.5" PointY="19.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ObuvMagazModel.Статус" Width="1.5" PointX="0.75" PointY="22.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ObuvMagazModel.Товар" Width="1.5" PointX="3" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="ObuvMagazModel.ТоварЗаказ" Width="1.5" PointX="5.25" PointY="2.125" IsExpanded="true" />
+        <AssociationConnector Association="ObuvMagazModel.FK_Заказ_АдресПВЗ" ManuallyRouted="false" />
+        <AssociationConnector Association="ObuvMagazModel.FK_Товар_ЕдИзм" ManuallyRouted="false" />
+        <AssociationConnector Association="ObuvMagazModel.FK_Заказ_Пользователь" ManuallyRouted="false" />
+        <AssociationConnector Association="ObuvMagazModel.FK_Заказ_Статус" ManuallyRouted="false" />
+        <AssociationConnector Association="ObuvMagazModel.FK_ТоварЗаказ_Заказ" ManuallyRouted="false" />
+        <AssociationConnector Association="ObuvMagazModel.FK_Товар_Категория" ManuallyRouted="false" />
+        <AssociationConnector Association="ObuvMagazModel.FK_Пользователь_Роль" ManuallyRouted="false" />
+        <AssociationConnector Association="ObuvMagazModel.FK_Товар_Поставщик" ManuallyRouted="false" />
+        <AssociationConnector Association="ObuvMagazModel.FK_Товар_Производитель" ManuallyRouted="false" />
+        <AssociationConnector Association="ObuvMagazModel.FK_ТоварЗаказ_Товар" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

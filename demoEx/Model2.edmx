@@ -1,0 +1,706 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="Хранилище ObuvMagazModel" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="АдресПВЗ">
+          <Key>
+            <PropertyRef Name="НомерПВЗ" />
+          </Key>
+          <Property Name="НомерПВЗ" Type="int" Nullable="false" />
+          <Property Name="Адрес" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="ЕдИзм">
+          <Key>
+            <PropertyRef Name="НомерЕдИзм" />
+          </Key>
+          <Property Name="НомерЕдИзм" Type="int" Nullable="false" />
+          <Property Name="ЕдИзм" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="Заказ">
+          <Key>
+            <PropertyRef Name="НомерЗаказа" />
+          </Key>
+          <Property Name="НомерЗаказа" Type="int" Nullable="false" />
+          <Property Name="ДатаЗаказа" Type="datetime" />
+          <Property Name="ДатаДоставки" Type="datetime" />
+          <Property Name="ПВЗ" Type="int" />
+          <Property Name="НомерФИО" Type="int" />
+          <Property Name="КодПолучения" Type="int" />
+          <Property Name="СтатусЗаказа" Type="int" />
+        </EntityType>
+        <EntityType Name="Категория">
+          <Key>
+            <PropertyRef Name="НомерКатегории" />
+          </Key>
+          <Property Name="НомерКатегории" Type="int" Nullable="false" />
+          <Property Name="КатегорияТовара" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="Пользователь">
+          <Key>
+            <PropertyRef Name="НомерПользователя" />
+          </Key>
+          <Property Name="НомерПользователя" Type="int" Nullable="false" />
+          <Property Name="РольСотрудника" Type="int" />
+          <Property Name="ФИО" Type="nvarchar" MaxLength="255" />
+          <Property Name="Логин" Type="nvarchar" MaxLength="255" />
+          <Property Name="Пароль" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="Поставщик">
+          <Key>
+            <PropertyRef Name="НомерПоставщик" />
+          </Key>
+          <Property Name="НомерПоставщик" Type="int" Nullable="false" />
+          <Property Name="Поставщик" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="Производитель">
+          <Key>
+            <PropertyRef Name="НомерПроизводитель" />
+          </Key>
+          <Property Name="НомерПроизводитель" Type="int" Nullable="false" />
+          <Property Name="Производитель" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="Роль">
+          <Key>
+            <PropertyRef Name="НомерСотрудника" />
+          </Key>
+          <Property Name="НомерСотрудника" Type="int" Nullable="false" />
+          <Property Name="РольСотрудника" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="Статус">
+          <Key>
+            <PropertyRef Name="НомерСтатус" />
+          </Key>
+          <Property Name="НомерСтатус" Type="int" Nullable="false" />
+          <Property Name="СтатусЗаказа" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="Товар">
+          <Key>
+            <PropertyRef Name="Артикул" />
+          </Key>
+          <Property Name="Артикул" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="НазваниеТовара" Type="nvarchar" MaxLength="255" />
+          <Property Name="ЕдИзм" Type="int" />
+          <Property Name="Цена" Type="int" />
+          <Property Name="Поставщик" Type="int" />
+          <Property Name="Производитель" Type="int" />
+          <Property Name="КатегорияТовара" Type="int" />
+          <Property Name="ДействующаяСкидка" Type="int" />
+          <Property Name="КолвоНаСкладе" Type="int" />
+          <Property Name="ОписаниеТовара" Type="nvarchar" MaxLength="255" />
+          <Property Name="Фото" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="ТоварЗаказ">
+          <Key>
+            <PropertyRef Name="АртикулЗаказа" />
+            <PropertyRef Name="НомерЗаказа" />
+          </Key>
+          <Property Name="АртикулЗаказа" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="НомерЗаказа" Type="int" Nullable="false" />
+          <Property Name="Количество" Type="int" />
+        </EntityType>
+        <Association Name="FK_Заказ_АдресПВЗ">
+          <End Role="АдресПВЗ" Type="Self.АдресПВЗ" Multiplicity="0..1" />
+          <End Role="Заказ" Type="Self.Заказ" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="АдресПВЗ">
+              <PropertyRef Name="НомерПВЗ" />
+            </Principal>
+            <Dependent Role="Заказ">
+              <PropertyRef Name="ПВЗ" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Заказ_Пользователь">
+          <End Role="Пользователь" Type="Self.Пользователь" Multiplicity="0..1" />
+          <End Role="Заказ" Type="Self.Заказ" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Пользователь">
+              <PropertyRef Name="НомерПользователя" />
+            </Principal>
+            <Dependent Role="Заказ">
+              <PropertyRef Name="НомерФИО" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Заказ_Статус">
+          <End Role="Статус" Type="Self.Статус" Multiplicity="0..1" />
+          <End Role="Заказ" Type="Self.Заказ" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Статус">
+              <PropertyRef Name="НомерСтатус" />
+            </Principal>
+            <Dependent Role="Заказ">
+              <PropertyRef Name="СтатусЗаказа" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Пользователь_Роль">
+          <End Role="Роль" Type="Self.Роль" Multiplicity="0..1" />
+          <End Role="Пользователь" Type="Self.Пользователь" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Роль">
+              <PropertyRef Name="НомерСотрудника" />
+            </Principal>
+            <Dependent Role="Пользователь">
+              <PropertyRef Name="РольСотрудника" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Товар_ЕдИзм">
+          <End Role="ЕдИзм" Type="Self.ЕдИзм" Multiplicity="0..1" />
+          <End Role="Товар" Type="Self.Товар" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ЕдИзм">
+              <PropertyRef Name="НомерЕдИзм" />
+            </Principal>
+            <Dependent Role="Товар">
+              <PropertyRef Name="ЕдИзм" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Товар_Категория">
+          <End Role="Категория" Type="Self.Категория" Multiplicity="0..1" />
+          <End Role="Товар" Type="Self.Товар" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Категория">
+              <PropertyRef Name="НомерКатегории" />
+            </Principal>
+            <Dependent Role="Товар">
+              <PropertyRef Name="КатегорияТовара" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Товар_Поставщик">
+          <End Role="Поставщик" Type="Self.Поставщик" Multiplicity="0..1" />
+          <End Role="Товар" Type="Self.Товар" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Поставщик">
+              <PropertyRef Name="НомерПоставщик" />
+            </Principal>
+            <Dependent Role="Товар">
+              <PropertyRef Name="Поставщик" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Товар_Производитель">
+          <End Role="Производитель" Type="Self.Производитель" Multiplicity="0..1" />
+          <End Role="Товар" Type="Self.Товар" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Производитель">
+              <PropertyRef Name="НомерПроизводитель" />
+            </Principal>
+            <Dependent Role="Товар">
+              <PropertyRef Name="Производитель" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ТоварЗаказ_Заказ">
+          <End Role="Заказ" Type="Self.Заказ" Multiplicity="1" />
+          <End Role="ТоварЗаказ" Type="Self.ТоварЗаказ" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Заказ">
+              <PropertyRef Name="НомерЗаказа" />
+            </Principal>
+            <Dependent Role="ТоварЗаказ">
+              <PropertyRef Name="НомерЗаказа" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ТоварЗаказ_Товар">
+          <End Role="Товар" Type="Self.Товар" Multiplicity="1" />
+          <End Role="ТоварЗаказ" Type="Self.ТоварЗаказ" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Товар">
+              <PropertyRef Name="Артикул" />
+            </Principal>
+            <Dependent Role="ТоварЗаказ">
+              <PropertyRef Name="АртикулЗаказа" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Хранилище ObuvMagazModelContainer">
+          <EntitySet Name="АдресПВЗ" EntityType="Self.АдресПВЗ" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ЕдИзм" EntityType="Self.ЕдИзм" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Заказ" EntityType="Self.Заказ" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Категория" EntityType="Self.Категория" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Пользователь" EntityType="Self.Пользователь" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Поставщик" EntityType="Self.Поставщик" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Производитель" EntityType="Self.Производитель" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Роль" EntityType="Self.Роль" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Статус" EntityType="Self.Статус" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Товар" EntityType="Self.Товар" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ТоварЗаказ" EntityType="Self.ТоварЗаказ" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_Заказ_АдресПВЗ" Association="Self.FK_Заказ_АдресПВЗ">
+            <End Role="АдресПВЗ" EntitySet="АдресПВЗ" />
+            <End Role="Заказ" EntitySet="Заказ" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Заказ_Пользователь" Association="Self.FK_Заказ_Пользователь">
+            <End Role="Пользователь" EntitySet="Пользователь" />
+            <End Role="Заказ" EntitySet="Заказ" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Заказ_Статус" Association="Self.FK_Заказ_Статус">
+            <End Role="Статус" EntitySet="Статус" />
+            <End Role="Заказ" EntitySet="Заказ" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Пользователь_Роль" Association="Self.FK_Пользователь_Роль">
+            <End Role="Роль" EntitySet="Роль" />
+            <End Role="Пользователь" EntitySet="Пользователь" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Товар_ЕдИзм" Association="Self.FK_Товар_ЕдИзм">
+            <End Role="ЕдИзм" EntitySet="ЕдИзм" />
+            <End Role="Товар" EntitySet="Товар" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Товар_Категория" Association="Self.FK_Товар_Категория">
+            <End Role="Категория" EntitySet="Категория" />
+            <End Role="Товар" EntitySet="Товар" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Товар_Поставщик" Association="Self.FK_Товар_Поставщик">
+            <End Role="Поставщик" EntitySet="Поставщик" />
+            <End Role="Товар" EntitySet="Товар" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Товар_Производитель" Association="Self.FK_Товар_Производитель">
+            <End Role="Производитель" EntitySet="Производитель" />
+            <End Role="Товар" EntitySet="Товар" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ТоварЗаказ_Заказ" Association="Self.FK_ТоварЗаказ_Заказ">
+            <End Role="Заказ" EntitySet="Заказ" />
+            <End Role="ТоварЗаказ" EntitySet="ТоварЗаказ" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ТоварЗаказ_Товар" Association="Self.FK_ТоварЗаказ_Товар">
+            <End Role="Товар" EntitySet="Товар" />
+            <End Role="ТоварЗаказ" EntitySet="ТоварЗаказ" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="ObuvMagazModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="АдресПВЗ">
+          <Key>
+            <PropertyRef Name="НомерПВЗ" />
+          </Key>
+          <Property Name="НомерПВЗ" Type="Int32" Nullable="false" />
+          <Property Name="Адрес" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Заказ" Relationship="Self.FK_Заказ_АдресПВЗ" FromRole="АдресПВЗ" ToRole="Заказ" />
+        </EntityType>
+        <EntityType Name="ЕдИзм">
+          <Key>
+            <PropertyRef Name="НомерЕдИзм" />
+          </Key>
+          <Property Name="НомерЕдИзм" Type="Int32" Nullable="false" />
+          <Property Name="ЕдИзм1" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Товар" Relationship="Self.FK_Товар_ЕдИзм" FromRole="ЕдИзм" ToRole="Товар" />
+        </EntityType>
+        <EntityType Name="Заказ">
+          <Key>
+            <PropertyRef Name="НомерЗаказа" />
+          </Key>
+          <Property Name="НомерЗаказа" Type="Int32" Nullable="false" />
+          <Property Name="ДатаЗаказа" Type="DateTime" Precision="3" />
+          <Property Name="ДатаДоставки" Type="DateTime" Precision="3" />
+          <Property Name="ПВЗ" Type="Int32" />
+          <Property Name="НомерФИО" Type="Int32" />
+          <Property Name="КодПолучения" Type="Int32" />
+          <Property Name="СтатусЗаказа" Type="Int32" />
+          <NavigationProperty Name="АдресПВЗ" Relationship="Self.FK_Заказ_АдресПВЗ" FromRole="Заказ" ToRole="АдресПВЗ" />
+          <NavigationProperty Name="Пользователь" Relationship="Self.FK_Заказ_Пользователь" FromRole="Заказ" ToRole="Пользователь" />
+          <NavigationProperty Name="Статус" Relationship="Self.FK_Заказ_Статус" FromRole="Заказ" ToRole="Статус" />
+          <NavigationProperty Name="ТоварЗаказ" Relationship="Self.FK_ТоварЗаказ_Заказ" FromRole="Заказ" ToRole="ТоварЗаказ" />
+        </EntityType>
+        <EntityType Name="Категория">
+          <Key>
+            <PropertyRef Name="НомерКатегории" />
+          </Key>
+          <Property Name="НомерКатегории" Type="Int32" Nullable="false" />
+          <Property Name="КатегорияТовара" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Товар" Relationship="Self.FK_Товар_Категория" FromRole="Категория" ToRole="Товар" />
+        </EntityType>
+        <EntityType Name="Пользователь">
+          <Key>
+            <PropertyRef Name="НомерПользователя" />
+          </Key>
+          <Property Name="НомерПользователя" Type="Int32" Nullable="false" />
+          <Property Name="РольСотрудника" Type="Int32" />
+          <Property Name="ФИО" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="Логин" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="Пароль" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Заказ" Relationship="Self.FK_Заказ_Пользователь" FromRole="Пользователь" ToRole="Заказ" />
+          <NavigationProperty Name="Роль" Relationship="Self.FK_Пользователь_Роль" FromRole="Пользователь" ToRole="Роль" />
+        </EntityType>
+        <EntityType Name="Поставщик">
+          <Key>
+            <PropertyRef Name="НомерПоставщик" />
+          </Key>
+          <Property Name="НомерПоставщик" Type="Int32" Nullable="false" />
+          <Property Name="Поставщик1" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Товар" Relationship="Self.FK_Товар_Поставщик" FromRole="Поставщик" ToRole="Товар" />
+        </EntityType>
+        <EntityType Name="Производитель">
+          <Key>
+            <PropertyRef Name="НомерПроизводитель" />
+          </Key>
+          <Property Name="НомерПроизводитель" Type="Int32" Nullable="false" />
+          <Property Name="Производитель1" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Товар" Relationship="Self.FK_Товар_Производитель" FromRole="Производитель" ToRole="Товар" />
+        </EntityType>
+        <EntityType Name="Роль">
+          <Key>
+            <PropertyRef Name="НомерСотрудника" />
+          </Key>
+          <Property Name="НомерСотрудника" Type="Int32" Nullable="false" />
+          <Property Name="РольСотрудника" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Пользователь" Relationship="Self.FK_Пользователь_Роль" FromRole="Роль" ToRole="Пользователь" />
+        </EntityType>
+        <EntityType Name="Статус">
+          <Key>
+            <PropertyRef Name="НомерСтатус" />
+          </Key>
+          <Property Name="НомерСтатус" Type="Int32" Nullable="false" />
+          <Property Name="СтатусЗаказа" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Заказ" Relationship="Self.FK_Заказ_Статус" FromRole="Статус" ToRole="Заказ" />
+        </EntityType>
+        <EntityType Name="Товар">
+          <Key>
+            <PropertyRef Name="Артикул" />
+          </Key>
+          <Property Name="Артикул" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="НазваниеТовара" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="ЕдИзм" Type="Int32" />
+          <Property Name="Цена" Type="Int32" />
+          <Property Name="Поставщик" Type="Int32" />
+          <Property Name="Производитель" Type="Int32" />
+          <Property Name="КатегорияТовара" Type="Int32" />
+          <Property Name="ДействующаяСкидка" Type="Int32" />
+          <Property Name="КолвоНаСкладе" Type="Int32" />
+          <Property Name="ОписаниеТовара" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="Фото" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="ЕдИзм1" Relationship="Self.FK_Товар_ЕдИзм" FromRole="Товар" ToRole="ЕдИзм" />
+          <NavigationProperty Name="Категория" Relationship="Self.FK_Товар_Категория" FromRole="Товар" ToRole="Категория" />
+          <NavigationProperty Name="Поставщик1" Relationship="Self.FK_Товар_Поставщик" FromRole="Товар" ToRole="Поставщик" />
+          <NavigationProperty Name="Производитель1" Relationship="Self.FK_Товар_Производитель" FromRole="Товар" ToRole="Производитель" />
+          <NavigationProperty Name="ТоварЗаказ" Relationship="Self.FK_ТоварЗаказ_Товар" FromRole="Товар" ToRole="ТоварЗаказ" />
+        </EntityType>
+        <EntityType Name="ТоварЗаказ">
+          <Key>
+            <PropertyRef Name="АртикулЗаказа" />
+            <PropertyRef Name="НомерЗаказа" />
+          </Key>
+          <Property Name="АртикулЗаказа" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="НомерЗаказа" Type="Int32" Nullable="false" />
+          <Property Name="Количество" Type="Int32" />
+          <NavigationProperty Name="Заказ" Relationship="Self.FK_ТоварЗаказ_Заказ" FromRole="ТоварЗаказ" ToRole="Заказ" />
+          <NavigationProperty Name="Товар" Relationship="Self.FK_ТоварЗаказ_Товар" FromRole="ТоварЗаказ" ToRole="Товар" />
+        </EntityType>
+        <Association Name="FK_Заказ_АдресПВЗ">
+          <End Role="АдресПВЗ" Type="Self.АдресПВЗ" Multiplicity="0..1" />
+          <End Role="Заказ" Type="Self.Заказ" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="АдресПВЗ">
+              <PropertyRef Name="НомерПВЗ" />
+            </Principal>
+            <Dependent Role="Заказ">
+              <PropertyRef Name="ПВЗ" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Товар_ЕдИзм">
+          <End Role="ЕдИзм" Type="Self.ЕдИзм" Multiplicity="0..1" />
+          <End Role="Товар" Type="Self.Товар" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ЕдИзм">
+              <PropertyRef Name="НомерЕдИзм" />
+            </Principal>
+            <Dependent Role="Товар">
+              <PropertyRef Name="ЕдИзм" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Заказ_Пользователь">
+          <End Role="Пользователь" Type="Self.Пользователь" Multiplicity="0..1" />
+          <End Role="Заказ" Type="Self.Заказ" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Пользователь">
+              <PropertyRef Name="НомерПользователя" />
+            </Principal>
+            <Dependent Role="Заказ">
+              <PropertyRef Name="НомерФИО" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Заказ_Статус">
+          <End Role="Статус" Type="Self.Статус" Multiplicity="0..1" />
+          <End Role="Заказ" Type="Self.Заказ" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Статус">
+              <PropertyRef Name="НомерСтатус" />
+            </Principal>
+            <Dependent Role="Заказ">
+              <PropertyRef Name="СтатусЗаказа" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ТоварЗаказ_Заказ">
+          <End Role="Заказ" Type="Self.Заказ" Multiplicity="1" />
+          <End Role="ТоварЗаказ" Type="Self.ТоварЗаказ" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Заказ">
+              <PropertyRef Name="НомерЗаказа" />
+            </Principal>
+            <Dependent Role="ТоварЗаказ">
+              <PropertyRef Name="НомерЗаказа" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Товар_Категория">
+          <End Role="Категория" Type="Self.Категория" Multiplicity="0..1" />
+          <End Role="Товар" Type="Self.Товар" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Категория">
+              <PropertyRef Name="НомерКатегории" />
+            </Principal>
+            <Dependent Role="Товар">
+              <PropertyRef Name="КатегорияТовара" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Пользователь_Роль">
+          <End Role="Роль" Type="Self.Роль" Multiplicity="0..1" />
+          <End Role="Пользователь" Type="Self.Пользователь" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Роль">
+              <PropertyRef Name="НомерСотрудника" />
+            </Principal>
+            <Dependent Role="Пользователь">
+              <PropertyRef Name="РольСотрудника" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Товар_Поставщик">
+          <End Role="Поставщик" Type="Self.Поставщик" Multiplicity="0..1" />
+          <End Role="Товар" Type="Self.Товар" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Поставщик">
+              <PropertyRef Name="НомерПоставщик" />
+            </Principal>
+            <Dependent Role="Товар">
+              <PropertyRef Name="Поставщик" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Товар_Производитель">
+          <End Role="Производитель" Type="Self.Производитель" Multiplicity="0..1" />
+          <End Role="Товар" Type="Self.Товар" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Производитель">
+              <PropertyRef Name="НомерПроизводитель" />
+            </Principal>
+            <Dependent Role="Товар">
+              <PropertyRef Name="Производитель" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ТоварЗаказ_Товар">
+          <End Role="Товар" Type="Self.Товар" Multiplicity="1" />
+          <End Role="ТоварЗаказ" Type="Self.ТоварЗаказ" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Товар">
+              <PropertyRef Name="Артикул" />
+            </Principal>
+            <Dependent Role="ТоварЗаказ">
+              <PropertyRef Name="АртикулЗаказа" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="ObuvMagazEntities1" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="АдресПВЗ" EntityType="Self.АдресПВЗ" />
+          <EntitySet Name="ЕдИзм" EntityType="Self.ЕдИзм" />
+          <EntitySet Name="Заказ" EntityType="Self.Заказ" />
+          <EntitySet Name="Категория" EntityType="Self.Категория" />
+          <EntitySet Name="Пользователь" EntityType="Self.Пользователь" />
+          <EntitySet Name="Поставщик" EntityType="Self.Поставщик" />
+          <EntitySet Name="Производитель" EntityType="Self.Производитель" />
+          <EntitySet Name="Роль" EntityType="Self.Роль" />
+          <EntitySet Name="Статус" EntityType="Self.Статус" />
+          <EntitySet Name="Товар" EntityType="Self.Товар" />
+          <EntitySet Name="ТоварЗаказ" EntityType="Self.ТоварЗаказ" />
+          <AssociationSet Name="FK_Заказ_АдресПВЗ" Association="Self.FK_Заказ_АдресПВЗ">
+            <End Role="АдресПВЗ" EntitySet="АдресПВЗ" />
+            <End Role="Заказ" EntitySet="Заказ" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Товар_ЕдИзм" Association="Self.FK_Товар_ЕдИзм">
+            <End Role="ЕдИзм" EntitySet="ЕдИзм" />
+            <End Role="Товар" EntitySet="Товар" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Заказ_Пользователь" Association="Self.FK_Заказ_Пользователь">
+            <End Role="Пользователь" EntitySet="Пользователь" />
+            <End Role="Заказ" EntitySet="Заказ" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Заказ_Статус" Association="Self.FK_Заказ_Статус">
+            <End Role="Статус" EntitySet="Статус" />
+            <End Role="Заказ" EntitySet="Заказ" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ТоварЗаказ_Заказ" Association="Self.FK_ТоварЗаказ_Заказ">
+            <End Role="Заказ" EntitySet="Заказ" />
+            <End Role="ТоварЗаказ" EntitySet="ТоварЗаказ" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Товар_Категория" Association="Self.FK_Товар_Категория">
+            <End Role="Категория" EntitySet="Категория" />
+            <End Role="Товар" EntitySet="Товар" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Пользователь_Роль" Association="Self.FK_Пользователь_Роль">
+            <End Role="Роль" EntitySet="Роль" />
+            <End Role="Пользователь" EntitySet="Пользователь" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Товар_Поставщик" Association="Self.FK_Товар_Поставщик">
+            <End Role="Поставщик" EntitySet="Поставщик" />
+            <End Role="Товар" EntitySet="Товар" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Товар_Производитель" Association="Self.FK_Товар_Производитель">
+            <End Role="Производитель" EntitySet="Производитель" />
+            <End Role="Товар" EntitySet="Товар" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ТоварЗаказ_Товар" Association="Self.FK_ТоварЗаказ_Товар">
+            <End Role="Товар" EntitySet="Товар" />
+            <End Role="ТоварЗаказ" EntitySet="ТоварЗаказ" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Хранилище ObuvMagazModelContainer" CdmEntityContainer="ObuvMagazEntities1">
+          <EntitySetMapping Name="АдресПВЗ">
+            <EntityTypeMapping TypeName="ObuvMagazModel.АдресПВЗ">
+              <MappingFragment StoreEntitySet="АдресПВЗ">
+                <ScalarProperty Name="НомерПВЗ" ColumnName="НомерПВЗ" />
+                <ScalarProperty Name="Адрес" ColumnName="Адрес" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ЕдИзм">
+            <EntityTypeMapping TypeName="ObuvMagazModel.ЕдИзм">
+              <MappingFragment StoreEntitySet="ЕдИзм">
+                <ScalarProperty Name="НомерЕдИзм" ColumnName="НомерЕдИзм" />
+                <ScalarProperty Name="ЕдИзм1" ColumnName="ЕдИзм" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Заказ">
+            <EntityTypeMapping TypeName="ObuvMagazModel.Заказ">
+              <MappingFragment StoreEntitySet="Заказ">
+                <ScalarProperty Name="НомерЗаказа" ColumnName="НомерЗаказа" />
+                <ScalarProperty Name="ДатаЗаказа" ColumnName="ДатаЗаказа" />
+                <ScalarProperty Name="ДатаДоставки" ColumnName="ДатаДоставки" />
+                <ScalarProperty Name="ПВЗ" ColumnName="ПВЗ" />
+                <ScalarProperty Name="НомерФИО" ColumnName="НомерФИО" />
+                <ScalarProperty Name="КодПолучения" ColumnName="КодПолучения" />
+                <ScalarProperty Name="СтатусЗаказа" ColumnName="СтатусЗаказа" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Категория">
+            <EntityTypeMapping TypeName="ObuvMagazModel.Категория">
+              <MappingFragment StoreEntitySet="Категория">
+                <ScalarProperty Name="НомерКатегории" ColumnName="НомерКатегории" />
+                <ScalarProperty Name="КатегорияТовара" ColumnName="КатегорияТовара" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Пользователь">
+            <EntityTypeMapping TypeName="ObuvMagazModel.Пользователь">
+              <MappingFragment StoreEntitySet="Пользователь">
+                <ScalarProperty Name="НомерПользователя" ColumnName="НомерПользователя" />
+                <ScalarProperty Name="РольСотрудника" ColumnName="РольСотрудника" />
+                <ScalarProperty Name="ФИО" ColumnName="ФИО" />
+                <ScalarProperty Name="Логин" ColumnName="Логин" />
+                <ScalarProperty Name="Пароль" ColumnName="Пароль" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Поставщик">
+            <EntityTypeMapping TypeName="ObuvMagazModel.Поставщик">
+              <MappingFragment StoreEntitySet="Поставщик">
+                <ScalarProperty Name="НомерПоставщик" ColumnName="НомерПоставщик" />
+                <ScalarProperty Name="Поставщик1" ColumnName="Поставщик" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Производитель">
+            <EntityTypeMapping TypeName="ObuvMagazModel.Производитель">
+              <MappingFragment StoreEntitySet="Производитель">
+                <ScalarProperty Name="НомерПроизводитель" ColumnName="НомерПроизводитель" />
+                <ScalarProperty Name="Производитель1" ColumnName="Производитель" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Роль">
+            <EntityTypeMapping TypeName="ObuvMagazModel.Роль">
+              <MappingFragment StoreEntitySet="Роль">
+                <ScalarProperty Name="НомерСотрудника" ColumnName="НомерСотрудника" />
+                <ScalarProperty Name="РольСотрудника" ColumnName="РольСотрудника" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Статус">
+            <EntityTypeMapping TypeName="ObuvMagazModel.Статус">
+              <MappingFragment StoreEntitySet="Статус">
+                <ScalarProperty Name="НомерСтатус" ColumnName="НомерСтатус" />
+                <ScalarProperty Name="СтатусЗаказа" ColumnName="СтатусЗаказа" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Товар">
+            <EntityTypeMapping TypeName="ObuvMagazModel.Товар">
+              <MappingFragment StoreEntitySet="Товар">
+                <ScalarProperty Name="Артикул" ColumnName="Артикул" />
+                <ScalarProperty Name="НазваниеТовара" ColumnName="НазваниеТовара" />
+                <ScalarProperty Name="ЕдИзм" ColumnName="ЕдИзм" />
+                <ScalarProperty Name="Цена" ColumnName="Цена" />
+                <ScalarProperty Name="Поставщик" ColumnName="Поставщик" />
+                <ScalarProperty Name="Производитель" ColumnName="Производитель" />
+                <ScalarProperty Name="КатегорияТовара" ColumnName="КатегорияТовара" />
+                <ScalarProperty Name="ДействующаяСкидка" ColumnName="ДействующаяСкидка" />
+                <ScalarProperty Name="КолвоНаСкладе" ColumnName="КолвоНаСкладе" />
+                <ScalarProperty Name="ОписаниеТовара" ColumnName="ОписаниеТовара" />
+                <ScalarProperty Name="Фото" ColumnName="Фото" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ТоварЗаказ">
+            <EntityTypeMapping TypeName="ObuvMagazModel.ТоварЗаказ">
+              <MappingFragment StoreEntitySet="ТоварЗаказ">
+                <ScalarProperty Name="АртикулЗаказа" ColumnName="АртикулЗаказа" />
+                <ScalarProperty Name="НомерЗаказа" ColumnName="НомерЗаказа" />
+                <ScalarProperty Name="Количество" ColumnName="Количество" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="true" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Нет" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
