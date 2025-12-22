@@ -9,9 +9,6 @@ using System.Windows.Controls;
 using System.Windows.Navigation;
 namespace demoEx
 {
-    /// <summary>
-    /// Логика взаимодействия для AddEditTovar.xaml
-    /// </summary>
     public partial class AddEditTovar : Page
     {
         Товар context = new Товар();
@@ -42,15 +39,84 @@ namespace demoEx
 
         private void Save_Click(object sender, RoutedEventArgs e)
         {
-            if (context.Артикул == null)
-                context.Артикул = (new Random().Next(0, 100000)).ToString();
-            if (context.Фото == null)
-                context.Фото = "\\Images\\picture.png";
+            if (string.IsNullOrWhiteSpace(context.НазваниеТовара))
+            {
+                MessageBox.Show("Введите название товара.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
 
+            if (context.Категория == null)
+            {
+                MessageBox.Show("Выберите категорию.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
 
-            db.Товар.AddOrUpdate(context);
-            db.SaveChanges();
-            _главноеОкно.ShowList();
+            if (context.Производитель1 == null)
+            {
+                MessageBox.Show("Выберите производителя.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            if (context.Поставщик1 == null)
+            {
+                MessageBox.Show("Выберите поставщика.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            if (context.ЕдИзм1 == null)
+            {
+                MessageBox.Show("Выберите единицу измерения.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            if (!int.TryParse(TbPriceTovar.Text, out int цена) || цена < 0)
+            {
+                MessageBox.Show("Цена должна быть целым неотрицательным числом.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            if (!int.TryParse(TbKolTovar.Text, out int колво) || колво < 0)
+            {
+                MessageBox.Show("Количество должно быть целым неотрицательным числом.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            if (!int.TryParse(TbDiscountTovar.Text, out int скидка) || скидка < 0 || скидка > 100)
+            {
+                MessageBox.Show("Скидка должна быть целым числом от 0 до 100.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            context.Цена = цена;
+            context.КолвоНаСкладе = колво;
+            context.ДействующаяСкидка = скидка;
+
+            context.КатегорияТовара = context.Категория.НомерКатегории;
+            context.Производитель = context.Производитель1.НомерПроизводитель;
+            context.Поставщик = context.Поставщик1.НомерПоставщик;
+            context.ЕдИзм = context.ЕдИзм1.НомерЕдИзм;
+
+            if (string.IsNullOrEmpty(context.Артикул))
+            {
+                context.Артикул = Guid.NewGuid().ToString("N").Substring(0, 10);
+            }
+
+            if (string.IsNullOrEmpty(context.Фото))
+            {
+                context.Фото = "Images/picture.png";
+            }
+
+            try
+            {
+                db.Товар.Add(context);
+                db.SaveChanges();
+                MessageBox.Show("Товар сохранён!", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
+                _главноеОкно.ShowList();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка сохранения: {ex.Message}", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
 
 

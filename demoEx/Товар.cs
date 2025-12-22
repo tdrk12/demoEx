@@ -12,6 +12,7 @@ namespace demoEx
     using System;
     using System.Collections.Generic;
     using System.Windows;
+    using System.Windows.Media;
 
     public partial class Товар
     {
@@ -43,7 +44,7 @@ namespace demoEx
         public string НазваниеПоставщика => Поставщик1.Поставщик1;
         public string НазваниеЕД => ЕдИзм1.ЕдИзм1;
         public double? ЦенаНОВ { get; set; }
-        public string cvet { get; set; }
+
 
         public string Зачеркивание { get; set; }
         public Visibility Видимость => (ДействующаяСкидка > 0) ? Visibility.Visible : Visibility.Hidden;
@@ -63,6 +64,7 @@ namespace demoEx
             ДействующаяСкидка > 0 ? Visibility.Collapsed : Visibility.Visible;
 
         public string ЦветСтаройЦены => ДействующаяСкидка != 0 ? "Red" : "Black";
+        public string ЦветКоличества => КолвоНаСкладе == 0 ? "Cyan" : null;
 
         public string ФонЭлемента => ДействующаяСкидка > 15 ? "#2E8B57" : "Transparent";
     }

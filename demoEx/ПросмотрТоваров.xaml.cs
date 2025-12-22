@@ -163,10 +163,12 @@ namespace demoEx
                                 File.Delete(путь);
                         }
 
-                        var товарДляУдаления = new Товар { Артикул = товар.Артикул };
-                        // Удаляем из БД
-                        db.Товар.Remove(товар);
-                        db.SaveChanges();
+                        var товарИзБД = db.Товар.FirstOrDefault(t => t.Артикул == товар.Артикул);
+                        if (товарИзБД != null)
+                        {
+                            db.Товар.Remove(товарИзБД);
+                            db.SaveChanges();
+                        }
 
                         ShowList();
                     }
