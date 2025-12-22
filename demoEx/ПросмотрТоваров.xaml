@@ -5,15 +5,17 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:demoEx"
         mc:Ignorable="d"
-        Title="ПросмотрТоваров" Height="750" Width="auto" MinWidth="1450">
+        Title="ПросмотрТоваров" Height="800" Width="auto" MinWidth="1450">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="60"/>
-            <RowDefinition/>
+            <RowDefinition Height="7*"/>
+            <RowDefinition Height="1*"/>
         </Grid.RowDefinitions>
         <Grid Grid.Row="0" Background="#7FFF00">
             <TextBlock Text="Просмотр товаров" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center" />
             <StackPanel VerticalAlignment="Center" HorizontalAlignment="Right" Orientation="Horizontal" Margin="10">
+                <Button Content="Назад" Style="{StaticResource ResourceKey=АкцентКнопка}" Click="Cancel_Click"/>
                 <TextBlock Text="ФИО пользовтеля" FontSize="14" Margin="10,10"/>
                 <Button x:Name="Выход" Content="Выход" FontSize="14" Height="30" Width="70" Style="{StaticResource ResourceKey=АкцентКнопка}" Click="Выход_Click"/>
             </StackPanel>
@@ -31,11 +33,11 @@
                 <ComboBox FontSize="20" Name="CbSort" DropDownClosed="CbSort_DropDownClosed" SelectedIndex="0"/>
                 <TextBlock Text="Поиск" Margin="0,10"/>
                 <TextBox FontSize="20" Name="TbSearchTovar" TextChanged="TbSearchTovar_TextChanged"/>
-                <TextBlock Text="зачем тута кнопки я хз" FontSize="20" TextWrapping="Wrap"/>
-                <Button x:Name="Применить" Content="Применить" Margin="0,10" FontSize="15" Style="{StaticResource АкцентКнопка}" />
+                <Button x:Name="AddTovar" Content="Добавить товар" Margin="0,10" FontSize="15" Style="{StaticResource АкцентКнопка}" Click="AddTovar_Click" />
                 <Button x:Name="Сбросить" Content="Сбросить" FontSize="15" Style="{StaticResource АкцентКнопка}"/>
             </StackPanel>
-            <ListBox Grid.Column="1" x:Name="ListTovar" HorizontalContentAlignment="Stretch" ScrollViewer.CanContentScroll="False">
+            <ListBox Grid.Column="1" x:Name="ListTovar" HorizontalContentAlignment="Stretch" Visibility="Visible"
+                     ScrollViewer.CanContentScroll="False" MouseLeftButtonUp="ListTovar_MouseLeftButtonUp" >
                 <ListBox.ItemTemplate>
                     <DataTemplate>
                         <Grid HorizontalAlignment="Stretch" Height="auto" Width="Auto">
@@ -90,6 +92,11 @@
                     </DataTemplate>
                 </ListBox.ItemTemplate>
             </ListBox>
+            <Frame x:Name="MainFrame" Grid.Column="1" NavigationUIVisibility="Hidden" Visibility="Collapsed"/>
         </Grid>
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="DeleteTovar" Content="Удалить товар" Margin="0,10" FontSize="25" Style="{StaticResource АкцентКнопка}" Click="DeleteTovar_Click" />
+            <Button Grid.Row="2" Content="Добавить данные" FontSize="25" Style="{StaticResource АкцентКнопка}"   Margin="20" VerticalAlignment="Center" Height="40" Click="AddTovar_Click"/>
+        </StackPanel>
     </Grid>
 </Window>

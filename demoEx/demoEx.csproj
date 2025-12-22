@@ -62,6 +62,9 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="AddEditTovar.xaml.cs">
+      <DependentUpon>AddEditTovar.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Model2.Context.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -129,6 +132,10 @@
     <Compile Include="ТоварЗаказ.cs">
       <DependentUpon>Model2.tt</DependentUpon>
     </Compile>
+    <Page Include="AddEditTovar.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Авторизация.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>

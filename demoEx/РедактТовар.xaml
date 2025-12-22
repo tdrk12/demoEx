@@ -5,22 +5,24 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:demoEx"
         mc:Ignorable="d"
-        Title="РедактТовар" Height="550" Width="400">
+        Title="РедактТовар" Height="800" Width="400">
     <Grid>
         <StackPanel Height="auto" Grid.Row="1">
             <TextBlock Text="Название" Margin="5" FontSize="15" />
-            <TextBox Margin="10,0" Height="30"/>
+            <TextBox Name="TbNameTovar"  Margin="10,0" Height="30"/>
             <TextBlock Text="Категория" Margin="10" FontSize="15" />
-            <ComboBox Margin="10,0" Height="30"/>
+            <ComboBox Name="CbKatTovar" Text="{Binding НазваниеКатегории}" Margin="10,0" Height="30"/>
             <TextBlock Text="Цена" Margin="10" FontSize="15" />
-            <TextBox Margin="10,0" Height="30"/>
+            <TextBox Name="TbPriceTovar" Margin="10,0" Height="30"/>
             <TextBlock Text="Количество" Margin="10" FontSize="15" />
-            <TextBox Margin="10,0" Height="30"/>
+            <TextBox Name="TbKolTovar" Margin="10,0" Height="30"/>
             <TextBlock Text="Скидка" Margin="10" FontSize="15" />
-            <TextBox Margin="10,0" Height="30"/>
+            <TextBox Name="TbDiscountTovar" Margin="10,0" Height="30"/>
             <TextBlock Text="Изображение" Margin="10" FontSize="15" />
-            <Button x:Name="Войти" Content="Выбрать файл" FontSize="20" Margin="10,0" Style="{StaticResource ResourceKey=АкцентКнопка}" />
-            <Button x:Name="Сохранить" Content="Сохранить" FontSize="20" Margin="10,20" Style="{StaticResource ResourceKey=АкцентКнопка}" />
+            <Image Name="ImgTovar" Width="300" Height="200" Stretch="Uniform"/>
+            <Button x:Name="SelectTovar" Content="Выбрать файл" FontSize="20" Margin="10,0" Style="{StaticResource ResourceKey=АкцентКнопка}" Click="SelectTovar_Click" />
+            <Button x:Name="Save" Content="Сохранить" FontSize="20" Margin="10,20" Style="{StaticResource ResourceKey=АкцентКнопка}" Click="Save_Click" />
+            <Button x:Name="Cancel" Content="Отмена" FontSize="20" Margin="10,0" Style="{StaticResource ResourceKey=АкцентКнопка}" Click="Cancel_Click" />
         </StackPanel>
     </Grid>
 </Window>
