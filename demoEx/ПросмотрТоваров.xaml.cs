@@ -37,10 +37,7 @@ namespace demoEx
 
             list = db.Товар.ToList();
 
-            foreach (var item in list)
-            {
-                ListTovar.ItemsSource = db.Товар.ToList();
-            }
+            ListTovar.ItemsSource = db.Товар.ToList();
         }
 
         void SearchTovar()
@@ -126,12 +123,14 @@ namespace demoEx
             list = db.Товар.AsNoTracking().ToList(); 
             SearchTovar();
             ListTovar.Visibility = Visibility.Visible;
+            SpFilters.Visibility = Visibility.Visible;
             MainFrame.Visibility = Visibility.Collapsed;
         }
 
         private void ShowEditor (Page page)
         {
-            ListTovar.Visibility = Visibility.Collapsed; 
+            ListTovar.Visibility = Visibility.Collapsed;
+            SpFilters.Visibility = Visibility.Collapsed;
             MainFrame.Visibility = Visibility.Visible;
             MainFrame.Navigate(page);
         }
@@ -183,6 +182,13 @@ namespace demoEx
                 MessageBox.Show("Выберите товар для удаления.", "Внимание",
                                 MessageBoxButton.OK, MessageBoxImage.Information);
             }
+        }
+
+        private void GoToTheZakaz_Click(object sender, RoutedEventArgs e)
+        {
+            ПросмотрЗаказов просмотрЗаказов = new ПросмотрЗаказов();
+            просмотрЗаказов.Show();
+            this.Close();
         }
     }
 }
