@@ -12,18 +12,19 @@
             <RowDefinition Height="1*"/>
             <RowDefinition Height="50"/>
         </Grid.RowDefinitions>
+            <Button x:Name="Выйти" Content="Выйти" HorizontalAlignment="Right" Width="70" FontSize="20" Margin="10" Style="{StaticResource ResourceKey=АкцентКнопка}" Click="Выйти_Click"/>
         <StackPanel Height="80" Grid.Row="0">
             <TextBlock Text="Авторизация" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="20" FontSize="30"/>
         </StackPanel>
         <StackPanel Height="auto" Grid.Row="1">
             <TextBlock Text="Логин" Margin="20" FontSize="25" />
-            <TextBox Margin="50,0" Height="40"/>
+            <TextBox x:Name="TboxLogin" Margin="50,0" Height="40"/>
             <TextBlock Text="Пароль" Margin="20" FontSize="25" />
-            <TextBox Margin="50,0" Height="40"/>
+            <TextBox x:Name="TboxPass" Margin="50,0" Height="40"/>
         </StackPanel>
         <StackPanel VerticalAlignment="Bottom" Height="50" Orientation="Horizontal" Grid.Row="2">
             <Button x:Name="Войти" Content="Войти" HorizontalAlignment="Center" VerticalAlignment="Center"  Width="150" FontSize="20" Margin="50,0,50,0" Style="{StaticResource ResourceKey=АкцентКнопка}" Click="Войти_Click"/>
-            <Button x:Name="ВойтиГость" Content="Войти как гость" HorizontalAlignment="Center" Width="150" FontSize="20" Style="{StaticResource ResourceKey=АкцентКнопка}"/>
+            <Button x:Name="ВойтиГость" Content="Войти как гость" HorizontalAlignment="Center" Width="150" FontSize="20" Style="{StaticResource ResourceKey=АкцентКнопка}" Click="ВойтиГость_Click"/>
         </StackPanel>
     </Grid>
 </Window>

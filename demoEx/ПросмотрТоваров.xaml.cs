@@ -25,23 +25,54 @@ namespace demoEx
     {
         ObuvMagazEntities1 db = new ObuvMagazEntities1();
         List<Товар> list;
-        public ПросмотрТоваров()
+        public string ФИО { get; private set; }
+        public int ТекущаяРоль { get; private set; }
+        public ПросмотрТоваров(int роль, string фио)
         {
             InitializeComponent();
+
+            ТекущаяРоль = роль;
+            ФИО = фио; // ← сохраняем ФИО
+
+            // === ДОБАВЛЕНО: устанавливаем DataContext для привязки ===
+            this.DataContext = this;
+
+            if (роль == 3)
+            {
+                SpFilters.Visibility = Visibility.Collapsed;
+                AddTovar.Visibility = Visibility.Collapsed;
+                DeleteTovar.Visibility = Visibility.Collapsed;
+                GoToTheZakaz.Visibility = Visibility.Collapsed;
+            }
+            else if (роль == 2)
+            {
+                SpFilters.Visibility = Visibility.Visible;
+                AddTovar.Visibility = Visibility.Collapsed;
+                DeleteTovar.Visibility = Visibility.Collapsed;
+                GoToTheZakaz.Visibility = Visibility.Visible;
+            }
+            else
+            {
+                SpFilters.Visibility = Visibility.Visible;
+                AddTovar.Visibility = Visibility.Visible;
+                DeleteTovar.Visibility = Visibility.Visible;
+                GoToTheZakaz.Visibility = Visibility.Visible;
+            }
+
 
             CbSort.Items.Add("Без сортировки");
             CbSort.Items.Add("по возрастанию");
             CbSort.Items.Add("по убыванию");
-
             CbFilter.ItemsSource = new[] { "Все поставщики" }.Concat(db.Поставщик.Select(s => s.Поставщик1)).ToList();
 
             list = db.Товар.ToList();
-
-            ListTovar.ItemsSource = db.Товар.ToList();
+            ListTovar.ItemsSource = list;
         }
+
 
         void SearchTovar()
         {
+            if (ТекущаяРоль == 3) return;
             if (list != null)
             {
                 var result = list;
@@ -72,6 +103,7 @@ namespace demoEx
         }
 
 
+
         private void TbSearchTovar_TextChanged(object sender, TextChangedEventArgs e)
         {
             SearchTovar();
@@ -88,7 +120,9 @@ namespace demoEx
         }
         private void Выход_Click(object sender, RoutedEventArgs e)
         {
-            Environment.Exit(0);
+            var авторизация = new Авторизация();
+            авторизация.Show();
+            Close();
         }
 
         private void CbSort_DropDownClosed(object sender, EventArgs e)
@@ -103,19 +137,20 @@ namespace demoEx
 
         private void AddTovar_Click(object sender, RoutedEventArgs e)
         {
-            var page = new AddEditTovar(this);
-            ShowEditor(page);
+            if (ТекущаяРоль == 1) 
+            {
+                var page = new AddEditTovar(this);
+                ShowEditor(page);
+            }
         }
 
         private void ListTovar_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
         {
-            
-            if (ListTovar.SelectedItem is Товар товар)
+            if (ТекущаяРоль == 1 && ListTovar.SelectedItem is Товар товар)
             {
                 var страница = new AddEditTovar(товар, this);
                 ShowEditor(страница);
             }
-            //NavigationService.Navigate(new AddEditTovar(ListTovar.SelectedItem as Товар));
         }
 
         public void ShowList()
@@ -142,24 +177,17 @@ namespace demoEx
 
         private void DeleteTovar_Click(object sender, RoutedEventArgs e)
         {
-            if (ListTovar.SelectedItem is Товар товар)
+            if (ТекущаяРоль == 1 && ListTovar.SelectedItem is Товар товар) // только админ
             {
-                // Подтверждение
-                var result = MessageBox.Show(
-                    $"Удалить: {товар.НазваниеТовара}?",
-                    "Подтверждение",
-                    MessageBoxButton.YesNo,
-                    MessageBoxImage.Warning);
+                var result = MessageBox.Show($"Удалить: {товар.НазваниеТовара}?", "Подтверждение", MessageBoxButton.YesNo);
                 if (result == MessageBoxResult.Yes)
                 {
                     try
                     {
-                        // Удаляем файл фото, если есть
                         if (!string.IsNullOrEmpty(товар.Фото))
                         {
                             string путь = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, товар.Фото);
-                            if (File.Exists(путь))
-                                File.Delete(путь);
+                            if (File.Exists(путь)) File.Delete(путь);
                         }
 
                         var товарИзБД = db.Товар.FirstOrDefault(t => t.Артикул == товар.Артикул);
@@ -177,18 +205,16 @@ namespace demoEx
                     }
                 }
             }
-            else
-            {
-                MessageBox.Show("Выберите товар для удаления.", "Внимание",
-                                MessageBoxButton.OK, MessageBoxImage.Information);
-            }
         }
 
         private void GoToTheZakaz_Click(object sender, RoutedEventArgs e)
         {
-            ПросмотрЗаказов просмотрЗаказов = new ПросмотрЗаказов();
-            просмотрЗаказов.Show();
-            this.Close();
+            if (ТекущаяРоль == 1 || ТекущаяРоль == 2)
+            {
+                var просмотрЗаказов = new ПросмотрЗаказов(ТекущаяРоль);
+                просмотрЗаказов.Show();
+                this.Close();
+            }
         }
     }
 }

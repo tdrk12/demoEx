@@ -21,15 +21,25 @@ namespace demoEx
     public partial class ПросмотрЗаказов : Window
     {
         ObuvMagazEntities1 db = new ObuvMagazEntities1();
-        public ПросмотрЗаказов()
+        private int _роль;
+        public ПросмотрЗаказов(int роль)
         {
             InitializeComponent();
+            _роль = роль;
+            if (роль == 1)
+            {
+                SpAddDel.Visibility = Visibility.Visible;
+            }
+            else
+            {
+                SpAddDel.Visibility = Visibility.Collapsed;
+            }
             ListZakaz.ItemsSource = db.ТоварЗаказ.ToList();
 
         }
         private void ListZakaz_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
         {
-            if (ListZakaz.SelectedItem is ТоварЗаказ товарЗаказ)
+            if (_роль == 1 && ListZakaz.SelectedItem is ТоварЗаказ товарЗаказ)
             {
                 var страница = new AddEditZakaz(товарЗаказ, this);
                 ShowEditor(страница);
@@ -44,7 +54,9 @@ namespace demoEx
 
         private void Выход_Click(object sender, RoutedEventArgs e)
         {
-            Environment.Exit(0);
+            var авторизация = new Авторизация();
+            авторизация.Show();
+            Close();
         }
 
         private void AddZakaz_Click(object sender, RoutedEventArgs e)
@@ -55,7 +67,7 @@ namespace demoEx
 
         private void DeleteZakaz_Click(object sender, RoutedEventArgs e)
         {
-            if (ListZakaz.SelectedItem is ТоварЗаказ товарЗаказ)
+            if (_роль == 1 && ListZakaz.SelectedItem is ТоварЗаказ товарЗаказ)
             {
                 var result = MessageBox.Show(
                     $"Удалить заказ с артикулом {товарЗаказ.АртикулЗаказа}?",
@@ -67,9 +79,7 @@ namespace demoEx
                 {
                     try
                     {
-                        var товарЗаказИзБД = db.ТоварЗаказ
-                            .FirstOrDefault(t => t.АртикулЗаказа == товарЗаказ.АртикулЗаказа
-                                              && t.НомерЗаказа == товарЗаказ.НомерЗаказа);
+                        var товарЗаказИзБД = db.ТоварЗаказ.FirstOrDefault(t => t.АртикулЗаказа == товарЗаказ.АртикулЗаказа && t.НомерЗаказа == товарЗаказ.НомерЗаказа);
                         if (товарЗаказИзБД != null)
                         {
                             db.ТоварЗаказ.Remove(товарЗаказИзБД);
@@ -94,7 +104,7 @@ namespace demoEx
         {
             ListZakaz.ItemsSource = db.ТоварЗаказ.ToList();
             ListZakaz.Visibility = Visibility.Visible;
-            SpAddDel.Visibility = Visibility.Visible;
+            SpAddDel.Visibility = (_роль == 1) ? Visibility.Visible : Visibility.Collapsed;
             MainFrame.Visibility = Visibility.Collapsed;
         }
         private void ShowEditor(Page page)
@@ -103,6 +113,13 @@ namespace demoEx
             SpAddDel.Visibility = Visibility.Collapsed;
             MainFrame.Visibility = Visibility.Visible;
             MainFrame.Navigate(page);
+        }
+
+        private void GoToTovar_Click(object sender, RoutedEventArgs e)
+        {
+            var просмотрТоваров = new ПросмотрТоваров(_роль,"");
+            просмотрТоваров.Show();
+            this.Close();
         }
     }
 }
